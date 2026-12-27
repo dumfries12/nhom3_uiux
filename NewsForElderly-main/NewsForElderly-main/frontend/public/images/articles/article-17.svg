@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#174f45"/><stop offset="1" stop-color="#3b927a"/></linearGradient><pattern id="p" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.5" fill="#fff" opacity=".14"/></pattern></defs>
+<rect width="640" height="360" fill="url(#g)"/><rect width="640" height="360" fill="url(#p)"/>
+<circle cx="525" cy="150" r="130" fill="#c6ead9" opacity=".13"/><circle cx="590" cy="305" r="108" fill="#fff" opacity=".06"/>
+<rect x="32" y="34" width="172" height="34" rx="17" fill="#ffffff" opacity=".18"/><text x="48" y="57" font-family="Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="1.2" fill="#fff">SỨC KHỎE</text>
+<path d="M500 110v100M450 160h100" stroke="#ffffff" stroke-width="18" stroke-linecap="round"/><circle cx="500" cy="160" r="98" fill="none" stroke="#ffffff" stroke-opacity=".5" stroke-width="4"/><text x="54" y="173" font-family="Arial,sans-serif" font-size="14" letter-spacing="2" fill="#fff" opacity=".72">NẮNG • ĐỌC BÁO MỖI NGÀY</text><text x="54" y="206" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#ffffff">Sức khỏe tinh thần ở người cao</text><text x="54" y="244" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#ffffff">tuổi: duy trì kết nối và tìm kiếm</text><text x="54" y="282" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#ffffff">hỗ trợ</text>
+<path d="M54 320h120" stroke="#fff" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/><text x="54" y="343" font-family="Arial,sans-serif" font-size="12" fill="#fff" opacity=".8">HÌNH MINH HỌA</text>
+</svg>

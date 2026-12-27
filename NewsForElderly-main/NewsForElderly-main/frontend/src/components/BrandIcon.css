@@ -1,0 +1,162 @@
+
+/* =========================================
+   NẮNG - ANIMATION SÁNG / TỐI
+   ========================================= */
+
+/* Thời gian chuyển đổi */
+
+:root {
+  --nang-transition-time: 500ms;
+}
+
+/* =========================================
+   KHUNG LOGO
+   ========================================= */
+
+.nang-animated-logo {
+  position: relative;
+
+  display: inline-block;
+  flex-shrink: 0;
+
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Hai biểu tượng nằm cùng một vị trí */
+
+.nang-animated-logo svg {
+  position: absolute;
+
+  inset: 0;
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  pointer-events: none;
+
+  transition:
+    transform var(--nang-transition-time) ease,
+    opacity 200ms ease;
+}
+
+/* =========================================
+   MẶT TRỜI
+   ========================================= */
+
+.nang-sun-layer {
+  color: #f28a13;
+
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Mặt trời lặn xuống */
+
+.nang-animated-logo.is-night .nang-sun-layer {
+  transform: translateY(110%);
+  opacity: 0;
+}
+
+/* =========================================
+   MẶT TRĂNG
+   ========================================= */
+
+.nang-moon-layer {
+  color: #ffe176;
+
+  transform: translateY(110%);
+  opacity: 0;
+}
+
+/* Mặt trăng mọc lên */
+
+.nang-animated-logo.is-night .nang-moon-layer {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* =========================================
+   CHUYỂN MÀU TOÀN BỘ WEBSITE
+   ========================================= */
+
+body,
+#root,
+.nang-home,
+.nang-article-page,
+.nang-home-header,
+.nang-article-header,
+.nang-main-nav,
+.nang-feature-card,
+.nang-small-card,
+.nang-sidebar-card,
+.nang-weather-box,
+.nang-calendar-box,
+.nang-search-expanded,
+.nang-article-search,
+.nang-article-search-results,
+.nang-history-page,
+.nang-history-item,
+.nang-article-not-found,
+.saved-page,
+.news-card,
+.nang-category-tag,
+.nang-article-badge,
+.nang-logo,
+.nang-article-logo,
+.nang-news-heading,
+.nang-feature-info,
+.nang-small-info,
+.nang-article-main,
+.nang-article-meta,
+.nang-article-body,
+.nang-article-lead,
+.nang-sidebar-content,
+.nang-related-item,
+.nang-weather-location select,
+.nang-voice-button,
+.nang-article-voice,
+#root .reader-toolbar,
+#root .reader-toolbar button,
+#root .nang-main-nav a,
+#root .nang-main-nav button,
+.voice-settings-dialog,
+.nang-voice-dialog {
+  transition:
+    background-color var(--nang-transition-time) ease,
+    color var(--nang-transition-time) ease,
+    border-color var(--nang-transition-time) ease,
+    box-shadow var(--nang-transition-time) ease;
+}
+
+/* Chuyển màu chữ mượt mà */
+
+#root h1,
+#root h2,
+#root h3,
+#root p,
+#root a,
+#root small,
+#root strong,
+#root input {
+  transition:
+    color var(--nang-transition-time) ease,
+    background-color var(--nang-transition-time) ease,
+    border-color var(--nang-transition-time) ease;
+}
+
+/* =========================================
+   HỖ TRỢ NGƯỜI NHẠY CẢM VỚI CHUYỂN ĐỘNG
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  #root *,
+  .nang-animated-logo svg,
+  .voice-settings-dialog,
+  .nang-voice-dialog {
+    animation: none !important;
+    transition: none !important;
+  }
+}

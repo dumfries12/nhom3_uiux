@@ -1,0 +1,1703 @@
+
+/* ==========================================
+   NẮNG - GIAO DIỆN SÁNG VÀ TỐI
+   ========================================== */
+
+/* CHẾ ĐỘ SÁNG */
+
+:root {
+  color-scheme: light;
+
+  --nang-bg: #fcf7ee;
+  --nang-panel: #fffcf7;
+  --nang-panel-soft: #fff0d5;
+
+  --nang-text: #302017;
+  --nang-muted: #624b3d;
+  --nang-border: #e2d4c2;
+
+  --nang-nav: #ffa52e;
+  --nang-nav-text: #302017;
+
+  --nang-accent: #ad4808;
+  --nang-brand: #f28a13;
+
+  --nang-button: #ffdb98;
+  --nang-button-text: #382106;
+
+  --nang-toolbar: rgba(255, 249, 236, 0.95);
+  --nang-shadow: 0 5px 18px #583b1412;
+
+  --nang-sky: none;
+}
+
+/* CHẾ ĐỘ TỐI */
+
+:root[data-nang-theme="dark"] {
+  color-scheme: dark;
+
+  --nang-bg: #0e1728;
+  --nang-panel: #232139;
+  --nang-panel-soft: #2e2947;
+
+  --nang-text: #fff8e9;
+  --nang-muted: #d7d2e3;
+  --nang-border: #66577e;
+
+  --nang-nav: #302442;
+  --nang-nav-text: #fff8e9;
+
+  --nang-accent: #ffe176;
+  --nang-brand: #ffe176;
+
+  --nang-button: #ffe176;
+  --nang-button-text: #211a30;
+
+  --nang-toolbar: rgba(41, 36, 63, 0.96);
+  --nang-shadow: 0 5px 18px #0002;
+
+  /* Những ngôi sao nhỏ trên đầu trang */
+
+  --nang-sky:
+    radial-gradient(
+      circle at 3% 19px,
+      #ffe9aa 1px,
+      transparent 2px
+    ),
+    radial-gradient(
+      circle at 24% 24px,
+      #d6c8ff 1px,
+      transparent 2px
+    ),
+    radial-gradient(
+      circle at 38% 12px,
+      #ffe9aa 1px,
+      transparent 2px
+    ),
+    radial-gradient(
+      circle at 59% 28px,
+      #d6c8ff 1px,
+      transparent 2px
+    ),
+    radial-gradient(
+      circle at 83% 15px,
+      #ffe9aa 1px,
+      transparent 2px
+    ),
+    radial-gradient(
+      circle at 96% 55px,
+      #d6c8ff 1px,
+      transparent 2px
+    );
+}
+
+/* ==========================================
+   CSS DÙNG CHUNG
+   ========================================== */
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--nang-bg);
+  color: var(--nang-text);
+  font-family: Arial, sans-serif;
+}
+
+#root {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+#root :is(button, input, select),
+dialog :is(button, input, select) {
+  font-family: inherit;
+}
+
+#root a {
+  color: var(--nang-accent);
+}
+
+#root :is(a, button, input, select):focus-visible,
+dialog :is(button, input):focus-visible {
+  outline: 3px solid var(--nang-accent);
+  outline-offset: 3px;
+}
+
+.nang-home,
+.nang-article-page {
+  min-height: 100vh;
+  width: 100%;
+
+  background: var(--nang-bg);
+  color: var(--nang-text);
+
+  padding: 0 0 145px;
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   HEADER VÀ LOGO
+   ========================================== */
+
+.nang-home-header,
+.nang-article-header {
+  display: flex;
+  align-items: center;
+
+  gap: 18px;
+  padding: 18px clamp(16px, 2.5vw, 42px);
+
+  background-color: var(--nang-bg);
+  background-image: var(--nang-sky);
+
+  border-bottom: 1px solid var(--nang-border);
+}
+
+#root :is(.nang-logo, .nang-article-logo) {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 12px;
+  flex: 0 0 auto;
+
+  text-decoration: none;
+  color: var(--nang-text);
+
+  line-height: 1.05;
+}
+
+.nang-brand-symbol {
+  width: clamp(45px, 5vw, 74px);
+  height: clamp(45px, 5vw, 74px);
+
+  color: var(--nang-brand);
+  flex-shrink: 0;
+}
+
+.nang-brand-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  font-size: clamp(32px, 3.3vw, 50px);
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.nang-brand-copy small {
+  font-size: 13px;
+  line-height: 1.35;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+
+.nang-article-tagline {
+  flex: 1;
+
+  border-left: 1px solid var(--nang-border);
+  padding-left: 18px;
+  margin: 0;
+
+  font-size: 17px;
+  color: var(--nang-muted);
+}
+
+/* ==========================================
+   TÌM KIẾM VÀ MICRO
+   ========================================== */
+
+.nang-search {
+  flex: 1 1 250px;
+  min-width: 180px;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nang-search-expanded,
+.nang-article-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  background: var(--nang-panel);
+  color: var(--nang-text);
+
+  border: 1px solid var(--nang-border);
+  border-radius: 999px;
+
+  padding: 6px 14px;
+  min-height: 55px;
+}
+
+.nang-search-expanded {
+  flex: 1;
+  min-width: 0;
+}
+
+.nang-search-expanded > span {
+  font-size: 30px;
+  line-height: 1;
+}
+
+.nang-search-expanded input,
+.nang-article-search input {
+  width: 100%;
+  min-width: 0;
+  flex: 1;
+
+  border: 0;
+  background: transparent;
+  color: var(--nang-text);
+
+  font-size: 17px;
+  padding: 10px 0;
+  outline: none;
+}
+
+.nang-search-expanded input::placeholder,
+.nang-article-search input::placeholder {
+  color: var(--nang-muted);
+  opacity: 1;
+}
+
+.nang-search-expanded:focus-within,
+.nang-article-search:focus-within {
+  border-color: var(--nang-accent);
+}
+
+.nang-voice-button,
+.nang-article-voice {
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+
+  border-radius: 50%;
+  padding: 0;
+
+  border: 1px solid var(--nang-border);
+  background: var(--nang-button);
+  color: var(--nang-button-text);
+
+  font-size: 23px;
+  cursor: pointer;
+}
+
+.nang-voice-button.is-listening,
+.nang-article-voice.is-listening {
+  outline: 3px solid var(--nang-accent);
+  outline-offset: 2px;
+}
+
+.nang-voice-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ==========================================
+   THỜI TIẾT VÀ LỊCH
+   ========================================== */
+
+.nang-weather-box,
+.nang-calendar-box {
+  background: var(--nang-panel);
+  color: var(--nang-text);
+
+  border: 1px solid var(--nang-border);
+  border-radius: 14px;
+
+  padding: 10px 14px;
+  flex: 0 0 auto;
+  min-height: 88px;
+}
+
+.nang-weather-box {
+  min-width: 166px;
+  background: var(--nang-panel-soft);
+}
+
+.nang-weather-location {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.nang-weather-location select {
+  max-width: 145px;
+
+  border: 0;
+  color: var(--nang-text);
+  background: var(--nang-panel-soft);
+
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.nang-weather-summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nang-weather-icon {
+  font-size: 32px;
+}
+
+.nang-weather-summary strong {
+  display: block;
+  font-size: 27px;
+  line-height: 1.15;
+}
+
+.nang-weather-summary small,
+.nang-widget-message {
+  display: block;
+  color: var(--nang-muted);
+  font-size: 14px;
+}
+
+.nang-calendar-box {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.nang-calendar-icon {
+  font-size: 33px;
+  color: var(--nang-accent);
+}
+
+.nang-calendar-box strong {
+  display: block;
+  text-transform: capitalize;
+  font-size: 16px;
+}
+
+.nang-calendar-box small {
+  display: block;
+  font-size: 15px;
+  color: var(--nang-muted);
+}
+
+/* ==========================================
+   THANH ĐIỀU HƯỚNG
+   ========================================== */
+
+.nang-main-nav {
+  background: var(--nang-nav);
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-evenly;
+
+  gap: 5px;
+  padding: 8px 16px;
+}
+
+#root .nang-main-nav :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+  min-height: 48px;
+
+  padding: 7px 12px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+
+  background: transparent;
+  color: var(--nang-nav-text);
+
+  text-decoration: none;
+  font-size: calc(17px * var(--nang-font-scale, 1));
+  font-weight: 700;
+
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.nang-main-nav :is(a, button) span {
+  font-size: 23px;
+  line-height: 1;
+}
+
+#root .nang-main-nav :is(a, button):hover {
+  border-color: currentColor;
+}
+
+#root .nang-main-nav .nang-nav-active {
+  color: var(--nang-button-text);
+  background: var(--nang-button);
+}
+
+/* ==========================================
+   KHU VỰC TIN TỨC
+   ========================================== */
+
+.nang-main-content {
+  max-width: 1700px;
+  margin: 0 auto;
+  padding: 24px clamp(16px, 2.5vw, 42px) 35px;
+}
+
+.nang-news-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  margin: 0 0 22px;
+}
+
+.nang-news-heading::before {
+  content: "";
+
+  width: 7px;
+  height: 40px;
+  border-radius: 9px;
+
+  background: var(--nang-brand);
+}
+
+.nang-news-heading h1 {
+  margin: 0;
+  font-size: calc(32px * var(--nang-font-scale, 1));
+  line-height: 1.25;
+}
+
+.nang-news-layout {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.06fr)
+    minmax(0, 0.94fr);
+
+  gap: 20px;
+  align-items: stretch;
+}
+
+.nang-side-articles {
+  display: grid;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.nang-more-articles {
+  margin-top: 20px;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 18px;
+}
+
+/* ==========================================
+   THẺ BÀI BÁO
+   ========================================== */
+
+.nang-feature-card,
+.nang-small-card,
+.nang-sidebar-card,
+.nang-history-item {
+  background: var(--nang-panel);
+  color: var(--nang-text);
+
+  border: 1px solid var(--nang-border);
+  border-radius: 18px;
+
+  overflow: hidden;
+  box-shadow: var(--nang-shadow);
+  min-width: 0;
+}
+
+.nang-feature-image-link,
+.nang-small-image-link {
+  display: block;
+  min-width: 0;
+}
+
+.nang-feature-image-link img {
+  display: block;
+
+  width: 100%;
+  height: clamp(225px, 21vw, 340px);
+
+  object-fit: cover;
+}
+
+.nang-feature-info {
+  padding: 16px 20px 20px;
+}
+
+.nang-category-tag,
+.nang-article-badge {
+  display: inline-block;
+
+  border-radius: 999px;
+
+  background: var(--nang-button);
+  color: var(--nang-button-text);
+
+  padding: 4px 12px;
+
+  font-weight: 700;
+  font-size: calc(14px * var(--nang-font-scale, 1));
+}
+
+.nang-feature-info h3,
+.nang-small-info h3 {
+  margin: 9px 0;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.nang-feature-info h3 {
+  font-size: calc(29px * var(--nang-font-scale, 1));
+}
+
+#root :is(.nang-feature-info, .nang-small-info) h3 a {
+  color: var(--nang-text);
+  text-decoration: none;
+}
+
+#root :is(.nang-feature-info, .nang-small-info) h3 a:hover {
+  text-decoration: underline;
+}
+
+.nang-feature-info p,
+.nang-small-info p {
+  margin: 0 0 12px;
+
+  color: var(--nang-muted);
+  font-size: calc(18px * var(--nang-font-scale, 1));
+
+  line-height: 1.55;
+}
+
+#root .nang-read-link {
+  display: inline-flex;
+  align-items: center;
+
+  min-height: 44px;
+
+  color: var(--nang-accent);
+  text-decoration: underline;
+
+  font-size: calc(16px * var(--nang-font-scale, 1));
+  font-weight: 700;
+}
+
+/* BÀI BÁO PHỤ */
+
+.nang-small-card {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 0.95fr)
+    minmax(0, 1.05fr);
+
+  gap: 16px;
+  padding: 14px;
+  align-items: start;
+}
+
+.nang-small-image-link img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+  min-height: 175px;
+  max-height: 240px;
+
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.nang-small-info {
+  min-width: 0;
+}
+
+.nang-small-info h3 {
+  font-size: calc(22px * var(--nang-font-scale, 1));
+}
+
+.nang-small-info p {
+  font-size: calc(16px * var(--nang-font-scale, 1));
+}
+
+.nang-empty-news {
+  padding: 25px;
+
+  border: 1px solid var(--nang-border);
+  background: var(--nang-panel);
+  border-radius: 16px;
+}
+
+.nang-news-layout > .nang-feature-card:only-child {
+  grid-column: 1 / -1;
+  max-width: 900px;
+}
+
+.nang-side-articles > .nang-small-card:only-child {
+  grid-row: 1 / -1;
+}
+
+/* ==========================================
+   TRANG ĐỌC BÁO - TÌM KIẾM
+   ========================================== */
+
+.nang-article-search {
+  position: relative;
+  width: min(510px, 42vw);
+  flex: 0 1 510px;
+}
+
+.nang-article-search-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.nang-search-clear {
+  background: transparent;
+  color: var(--nang-text);
+
+  border: 0;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+.nang-article-search-results {
+  position: absolute;
+
+  top: calc(100% + 8px);
+  right: 0;
+
+  width: min(480px, 90vw);
+  padding: 8px;
+  max-height: 340px;
+
+  overflow: auto;
+
+  background: var(--nang-panel);
+  border: 1px solid var(--nang-border);
+  border-radius: 14px;
+
+  box-shadow: var(--nang-shadow);
+  z-index: 1100;
+}
+
+#root .nang-article-search-results a {
+  display: flex;
+  flex-direction: column;
+
+  color: var(--nang-text);
+  text-decoration: none;
+
+  padding: 12px;
+  border-radius: 9px;
+}
+
+.nang-article-search-results a:hover {
+  background: var(--nang-panel-soft);
+}
+
+.nang-article-search-results a span {
+  font-size: 14px;
+  color: var(--nang-muted);
+}
+
+.nang-article-search-results p {
+  margin: 8px;
+}
+
+.nang-sr-only {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  padding: 0;
+  margin: -1px;
+
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================
+   TRANG ĐỌC BÁO - BỐ CỤC
+   ========================================== */
+
+.nang-article-layout {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(270px, 350px);
+
+  gap: 30px;
+  align-items: start;
+
+  max-width: 1480px;
+
+  padding: 32px clamp(16px, 4vw, 56px) 50px;
+  margin: 0 auto;
+}
+
+.nang-article-main {
+  min-width: 0;
+}
+
+.nang-article-main h1 {
+  font-family: Arial, sans-serif;
+  color: var(--nang-text);
+
+  margin: 14px 0;
+
+  font-size: calc(38px * var(--nang-font-scale, 1));
+  line-height: 1.25;
+
+  overflow-wrap: anywhere;
+}
+
+.nang-article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  color: var(--nang-muted);
+
+  margin-bottom: 20px;
+  font-size: calc(16px * var(--nang-font-scale, 1));
+}
+
+.nang-meta-divider {
+  opacity: 0.7;
+}
+
+/* ẢNH BÀI BÁO */
+
+.nang-article-figure {
+  margin: 0 0 22px;
+}
+
+.nang-article-image {
+  display: block;
+
+  width: 100%;
+  max-height: 430px;
+
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.nang-article-figure figcaption {
+  margin-top: 8px;
+
+  text-align: center;
+  color: var(--nang-muted);
+
+  font-size: 15px;
+  font-style: italic;
+}
+
+/* NỘI DUNG BÀI BÁO */
+
+.nang-article-lead,
+.nang-article-body {
+  max-width: 70ch;
+  color: var(--nang-text);
+  overflow-wrap: break-word;
+}
+
+.nang-article-lead {
+  margin: 0 0 20px;
+
+  font-size: calc(23px * var(--nang-font-scale, 1));
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.nang-article-body {
+  line-height: 1.85;
+}
+
+.nang-article-body p {
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+
+  margin: 0 0 22px;
+}
+
+#root .nang-original-source {
+  display: inline-flex;
+  align-items: center;
+
+  color: var(--nang-accent);
+
+  margin: 0 0 24px;
+  min-height: 44px;
+
+  font-weight: 700;
+  font-size: 17px;
+}
+
+/* ==========================================
+   CỘT THÔNG TIN BÊN PHẢI
+   ========================================== */
+
+.nang-article-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.nang-sidebar-card h2 {
+  margin: 0;
+  padding: 14px 18px;
+
+  background: var(--nang-nav);
+  color: var(--nang-nav-text);
+
+  font-size: calc(20px * var(--nang-font-scale, 1));
+  line-height: 1.4;
+}
+
+.nang-sidebar-content,
+.nang-related-list {
+  padding: 16px 18px;
+}
+
+.nang-sidebar-content p {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  font-size: calc(17px * var(--nang-font-scale, 1));
+  color: var(--nang-text);
+  line-height: 1.5;
+
+  margin: 0 0 14px;
+}
+
+.nang-sidebar-content p:last-child {
+  margin-bottom: 0;
+}
+
+/* BÀI VIẾT LIÊN QUAN */
+
+#root .nang-related-item {
+  display: grid;
+
+  grid-template-columns:
+    90px minmax(0, 1fr);
+
+  gap: 12px;
+  padding: 12px 0;
+
+  border-bottom: 1px solid var(--nang-border);
+
+  color: var(--nang-text);
+  text-decoration: none;
+}
+
+.nang-related-item:first-child {
+  padding-top: 0;
+}
+
+.nang-related-item:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.nang-related-item img {
+  width: 90px;
+  height: 80px;
+
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.nang-related-item span {
+  display: block;
+
+  color: var(--nang-muted);
+  font-size: 14px;
+}
+
+.nang-related-item strong {
+  display: block;
+
+  font-size: calc(17px * var(--nang-font-scale, 1));
+  line-height: 1.45;
+}
+
+.nang-related-item:hover strong {
+  text-decoration: underline;
+}
+
+.nang-no-related {
+  margin: 0;
+  color: var(--nang-muted);
+}
+
+/* ==========================================
+   THANH CÔNG CỤ NỔI
+   ========================================== */
+
+#root .reader-toolbar {
+  position: fixed;
+
+  bottom: 18px;
+  left: 50%;
+  right: auto;
+
+  transform: translateX(-50%);
+
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  gap: 8px;
+  padding: 10px 12px;
+
+  background: var(--nang-toolbar);
+  color: var(--nang-text);
+
+  border: 1px solid var(--nang-border);
+  border-radius: 30px;
+
+  box-shadow: var(--nang-shadow);
+  backdrop-filter: blur(12px);
+
+  z-index: 1000;
+}
+
+#root .reader-toolbar button {
+  min-height: 46px;
+  height: 46px;
+
+  margin: 0;
+  padding: 0 13px;
+
+  background: var(--nang-panel);
+  color: var(--nang-text);
+
+  border: 1px solid var(--nang-border);
+  border-radius: 999px;
+
+  font-size: 16px;
+  font-weight: 700;
+
+  white-space: nowrap;
+}
+
+#root .reader-toolbar button:hover:not(:disabled) {
+  background: var(--nang-panel-soft);
+}
+
+#root .reader-toolbar button:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+#root .reader-toolbar .audio-player,
+#root .reader-toolbar .speech-controls,
+#root .reader-toolbar .nang-voice-player {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+  max-width: 100%;
+
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+
+  margin: 0;
+  padding: 0;
+}
+
+#root .reader-toolbar .save-button[aria-pressed="true"] {
+  background: var(--nang-button);
+  color: var(--nang-button-text);
+}
+
+/* ==========================================
+   BÀI ĐÃ LƯU VÀ LỊCH SỬ ĐỌC
+   ========================================== */
+
+.nang-history-page,
+.saved-page,
+.nang-article-not-found {
+  min-height: 100vh;
+
+  padding: 32px clamp(16px, 4vw, 56px);
+
+  color: var(--nang-text);
+  background: var(--nang-bg);
+}
+
+#root .back-link {
+  display: inline-block;
+  color: var(--nang-accent);
+  font-weight: 700;
+}
+
+.nang-history-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 14px;
+}
+
+.nang-history-list {
+  display: grid;
+  gap: 14px;
+  max-width: 1100px;
+}
+
+#root .nang-history-item {
+  display: grid;
+
+  grid-template-columns:
+    150px minmax(0, 1fr);
+
+  gap: 18px;
+  padding: 14px;
+
+  color: var(--nang-text);
+  text-decoration: none;
+}
+
+.nang-history-item img {
+  width: 150px;
+  height: 110px;
+
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.nang-history-item span,
+.nang-history-item strong {
+  display: block;
+}
+
+.nang-history-item span {
+  color: var(--nang-muted);
+  font-size: 15px;
+}
+
+.nang-history-item p {
+  margin: 6px 0;
+  color: var(--nang-muted);
+}
+
+#root .saved-page .news-card {
+  color: var(--nang-text);
+  background: var(--nang-panel);
+  border-color: var(--nang-border);
+}
+
+#root .saved-page .news-card h3,
+#root .saved-page .news-card p {
+  color: var(--nang-text);
+}
+
+#root .saved-page .news-grid a[href^="/article/"],
+#root .remove-save-button,
+#root .nang-history-heading button {
+  background: var(--nang-button);
+  color: var(--nang-button-text);
+
+  border: 1px solid var(--nang-border);
+  border-radius: 12px;
+
+  padding: 10px 16px;
+  min-height: 44px;
+
+  cursor: pointer;
+  font-size: 17px;
+}
+
+/* ==========================================
+   ĐỒNG BỘ MÀU CÀI ĐẶT GIỌNG ĐỌC
+   ========================================== */
+
+:root[data-nang-theme] dialog:is(
+  .nang-voice-dialog,
+  .voice-settings-dialog
+) {
+  background: var(--nang-panel);
+  color: var(--nang-text);
+  border-color: var(--nang-border);
+}
+
+:root[data-nang-theme] dialog :is(
+  .nang-voice-heading,
+  .voice-settings-header
+) {
+  background: var(--nang-panel-soft);
+}
+
+:root[data-nang-theme] dialog :is(
+  h2,
+  h3,
+  legend,
+  label,
+  .nang-voice-speed-labels,
+  .voice-speed-labels,
+  .nang-voice-close,
+  .voice-close-button
+) {
+  color: var(--nang-text);
+}
+
+:root[data-nang-theme] dialog :is(
+  .nang-voice-choice span,
+  .voice-option,
+  .voice-preview-button,
+  .nang-voice-actions button
+) {
+  background: var(--nang-panel);
+  color: var(--nang-text);
+  border-color: var(--nang-border);
+}
+
+:root[data-nang-theme] dialog :is(
+  .nang-voice-choice input:checked + span,
+  .voice-option.selected,
+  .voice-apply-button,
+  .nang-voice-actions .nang-voice-apply,
+  .voice-speed-value,
+  .nang-voice-rate-title output
+) {
+  background: var(--nang-button);
+  color: var(--nang-button-text);
+  border-color: var(--nang-accent);
+}
+
+:root[data-nang-theme] dialog input[type="range"] {
+  accent-color: var(--nang-accent);
+}
+
+:root[data-nang-theme] dialog .voice-speed-slider {
+  background: linear-gradient(
+    to right,
+    var(--nang-accent) 0%,
+    var(--nang-accent) var(--voice-progress, 50%),
+    var(--nang-border) var(--voice-progress, 50%),
+    var(--nang-border) 100%
+  );
+}
+
+/* ==========================================
+   RESPONSIVE - MÀN HÌNH NHỎ
+   ========================================== */
+
+@media (max-width: 1250px) {
+  .nang-home-header {
+    flex-wrap: wrap;
+  }
+
+  .nang-home-header .nang-search {
+    flex-grow: 1;
+  }
+
+  .nang-main-nav {
+    justify-content: center;
+  }
+
+  .nang-article-page {
+    padding-bottom: 190px;
+  }
+}
+
+@media (max-width: 950px) {
+  .nang-news-layout,
+  .nang-more-articles,
+  .nang-article-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .nang-side-articles {
+    grid-template-rows: auto;
+  }
+
+  .nang-article-header {
+    flex-wrap: wrap;
+  }
+
+  .nang-article-search {
+    width: 100%;
+    flex: 1 1 100%;
+  }
+
+  .nang-article-sidebar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ĐIỆN THOẠI */
+
+@media (max-width: 650px) {
+  .nang-home,
+  .nang-article-page {
+    padding-bottom: 255px;
+  }
+
+  .nang-home-header,
+  .nang-article-header {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .nang-home-header .nang-search {
+    flex-basis: 100%;
+  }
+
+  .nang-weather-box,
+  .nang-calendar-box {
+    flex: 1 1 100%;
+    min-height: 70px;
+  }
+
+  .nang-main-nav {
+    padding: 8px;
+  }
+
+  #root .nang-main-nav :is(a, button) {
+    font-size: calc(15px * var(--nang-font-scale, 1));
+    padding: 6px 9px;
+  }
+
+  .nang-feature-info h3 {
+    font-size: calc(24px * var(--nang-font-scale, 1));
+  }
+
+  .nang-small-card {
+    grid-template-columns: 1fr;
+  }
+
+  .nang-small-image-link img {
+    height: 210px;
+  }
+
+  .nang-article-tagline {
+    display: none;
+  }
+
+  .nang-article-main h1 {
+    font-size: calc(29px * var(--nang-font-scale, 1));
+  }
+
+  .nang-article-sidebar {
+    display: flex;
+  }
+
+  #root .reader-toolbar {
+    bottom: 10px;
+    gap: 6px;
+    padding: 8px;
+    border-radius: 20px;
+  }
+
+  #root .reader-toolbar button {
+    padding: 0 10px;
+    font-size: 14px;
+  }
+
+  #root .nang-history-item {
+    grid-template-columns: 95px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .nang-history-item img {
+    width: 95px;
+    height: 90px;
+  }
+}
+
+/* ==========================================
+   THANH TÌM KIẾM THU GỌN - NẮNG
+   ========================================== */
+
+.nang-search {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  flex: 1;
+  min-width: 56px;
+}
+
+/* KHUNG TÌM KIẾM */
+
+.nang-compact-search {
+  display: flex;
+  align-items: center;
+
+  width: 56px;
+  height: 56px;
+
+  box-sizing: border-box;
+
+  background: var(--nang-panel);
+  color: var(--nang-text);
+
+  border: 1px solid var(--nang-border);
+  border-radius: 999px;
+
+  overflow: hidden;
+
+  transition:
+    width 500ms ease-in-out,
+    background-color 500ms ease,
+    border-color 500ms ease;
+}
+
+/* KHI MỞ THANH TÌM KIẾM */
+
+.nang-compact-search.is-open {
+  width: 100%;
+}
+
+/* NÚT KÍNH LÚP */
+
+#root .nang-search-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 54px;
+  height: 54px;
+
+  margin: 0;
+  padding: 0;
+
+  border: none;
+  border-radius: 50%;
+
+  background: transparent;
+  color: var(--nang-text);
+
+  cursor: pointer;
+}
+
+.nang-search-toggle svg {
+  width: 26px;
+  height: 26px;
+
+  flex-shrink: 0;
+}
+
+#root .nang-search-toggle:hover {
+  background: var(--nang-panel-soft);
+}
+
+/* NỘI DUNG BÊN TRONG Ô TÌM KIẾM */
+
+.nang-search-content {
+  display: flex;
+  align-items: center;
+
+  flex: 1;
+  min-width: 0;
+
+  gap: 8px;
+  padding-right: 6px;
+
+  animation: nangSearchFadeIn 500ms ease;
+}
+
+@keyframes nangSearchFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Ô NHẬP TỪ KHÓA */
+
+#root .nang-search-content input {
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+
+  margin: 0;
+  padding: 0;
+
+  border: none;
+  outline: none;
+  box-shadow: none;
+
+  background: transparent;
+  color: var(--nang-text);
+
+  font-family: Arial, sans-serif;
+  font-size: 18px;
+}
+
+.nang-search-content input::placeholder {
+  color: var(--nang-muted);
+  opacity: 1;
+}
+
+.nang-compact-search:focus-within {
+  border-color: var(--nang-accent);
+}
+
+/* MICRO NẰM TRONG THANH TÌM KIẾM */
+
+#root .nang-search-mic {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 42px;
+  height: 42px;
+
+  padding: 0;
+  margin: 0;
+
+  border: none;
+  border-radius: 50%;
+
+  background: var(--nang-button);
+  color: var(--nang-button-text);
+
+  cursor: pointer;
+
+  transition:
+    background-color 500ms ease,
+    color 500ms ease;
+}
+
+.nang-search-mic svg {
+  width: 23px;
+  height: 23px;
+}
+
+#root .nang-search-mic:hover {
+  filter: brightness(0.92);
+}
+
+#root .nang-search-mic:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* MICRO ĐANG NGHE */
+
+#root .nang-search-mic.is-listening {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+/* RESPONSIVE CHO ĐIỆN THOẠI */
+
+@media (max-width: 650px) {
+  .nang-compact-search {
+    height: 52px;
+  }
+
+  #root .nang-search-toggle {
+    width: 50px;
+    height: 50px;
+  }
+
+  #root .nang-search-content input {
+    font-size: 16px;
+  }
+}
+
+/* HỖ TRỢ HẠN CHẾ CHUYỂN ĐỘNG */
+
+@media (prefers-reduced-motion: reduce) {
+  .nang-compact-search,
+  .nang-search-content,
+  .nang-search-mic {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ==========================================
+   NÚT QUAY VỀ VÀ ĐỌC BÀI VIẾT
+   ========================================== */
+
+#root .back-link,
+#root .nang-read-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: fit-content;
+  min-height: 44px;
+
+  padding: 10px 18px;
+  gap: 8px;
+
+  box-sizing: border-box;
+
+  background: var(--nang-panel-soft);
+  color: var(--nang-accent);
+
+  border: 1.5px solid var(--nang-accent);
+  border-radius: 12px;
+
+  text-decoration: none;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background-color 250ms ease,
+    color 250ms ease,
+    border-color 250ms ease;
+}
+
+/* KHI DI CHUỘT VÀO NÚT */
+
+#root .back-link:hover,
+#root .nang-read-link:hover {
+  background: var(--nang-button);
+  color: var(--nang-button-text);
+  text-decoration: none;
+}
+
+/* KHI NHẤN NÚT */
+
+#root .back-link:active,
+#root .nang-read-link:active {
+  transform: scale(0.98);
+}
+
+/* CHẾ ĐỘ TỐI */
+
+:root[data-nang-theme="dark"] #root .back-link,
+:root[data-nang-theme="dark"] #root .nang-read-link {
+  background: var(--nang-panel);
+}
+
+/* HẠN CHẾ CHUYỂN ĐỘNG */
+
+@media (prefers-reduced-motion: reduce) {
+  #root .back-link,
+  #root .nang-read-link {
+    transition: none;
+  }
+
+  #root .back-link:active,
+  #root .nang-read-link:active {
+    transform: none;
+  }
+}
+/* Sửa lỗi mất chữ khi di chuột vào nút */
+
+#root .back-link:hover,
+#root .nang-read-link:hover {
+  background: var(--nang-button);
+  color: var(--nang-button-text);
+  border-color: var(--nang-accent);
+  text-decoration: none;
+}
+
+/* Sửa riêng cho chế độ tối */
+
+:root[data-nang-theme="dark"] #root .back-link:hover,
+:root[data-nang-theme="dark"] #root .nang-read-link:hover {
+  background: #ffe176;
+  color: #211a30;
+  border-color: #ffe176;
+}
+/* ==========================================
+   SỬA MÀU NÚT LƯU BÀI
+   ========================================== */
+
+/* Khi chưa lưu */
+
+#root .reader-toolbar .save-button {
+  background: var(--nang-panel);
+  color: var(--nang-text);
+  border: 1px solid var(--nang-border);
+}
+
+/* Di chuột khi chưa lưu */
+
+#root .reader-toolbar .save-button:hover:not(:disabled) {
+  background: var(--nang-panel-soft);
+  color: var(--nang-text);
+}
+
+/* Khi đã lưu */
+
+#root .reader-toolbar .save-button[aria-pressed="true"],
+#root .reader-toolbar .save-button[aria-pressed="true"]:hover {
+  background: var(--nang-button);
+  color: var(--nang-button-text);
+  border-color: var(--nang-accent);
+}
+
+/* Giữ màu icon đồng nhất với màu chữ */
+
+#root .reader-toolbar .save-button svg {
+  color: inherit;
+  flex-shrink: 0;
+}
+
+.nang-article-source-note {
+  margin: 14px 0 18px;
+  color: #647067;
+  font-size: 14px;
+  line-height: 1.55;
+  font-style: italic;
+}
+
+.nang-history-intro {
+  max-width: 900px;
+  margin: 8px 0 24px;
+  line-height: 1.6;
+}
+
+.audio-status {
+  margin: 8px 0 0;
+  color: #52665a;
+  font-size: 14px;
+}

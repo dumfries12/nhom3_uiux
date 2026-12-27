@@ -1,0 +1,50 @@
+
+/* Cài đặt chung cho toàn bộ website */
+
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap');
+* {
+  box-sizing: border-box;
+}
+
+/* Màu nền và font chữ */
+body {
+  margin: 0;
+
+ font-family: 'Be Vietnam Pro', Arial, sans-serif;
+
+  background-color: #FFFBF2;
+
+  color: #222222;
+
+  font-size: 20px;
+
+  line-height: 1.6;
+}
+
+/* Hiển thị chữ rõ ràng */
+h1, h2, h3 {
+  line-height: 1.4;
+}
+
+/* Nút bấm và đường dẫn */
+button, a {
+  font-family: inherit;
+}
+
+/* Khi điều hướng bằng bàn phím */
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #A65B00;
+  outline-offset: 3px;
+}
+
+/* Icon SVG dùng thống nhất trên toàn bộ website */
+.nang-icon {
+  display: inline-block;
+  flex: 0 0 auto;
+  vertical-align: middle;
+}
+
+button .nang-icon, a .nang-icon {
+  vertical-align: middle;
+}
